@@ -1,0 +1,48 @@
+// ===== IMPORTS TAILWIND & DAISYUI =====
+@use "sass:color";
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components'; 
+@import 'tailwindcss/utilities';
+
+// Base
+@import 'base/variables';
+@import 'base/reset';
+@import 'base/typography';
+
+// Components
+@import 'components/buttons';
+@import 'components/forms';
+@import 'components/navbar';
+@import 'components/cinema-icons'; // AJOUTE CETTE LIGNE
+@import 'components/lightDark'; // AJOUTE CETTE LIGNE
+
+// Layouts
+@import 'layouts/header';
+@import 'layouts/footer';
+@import 'layouts/grid';
+@import 'layouts/back';
+
+// Pages
+@import 'pages/acceuil';
+@import 'pages/connexion'; // AJOUTE CETTE LIGNE
+@import 'pages/projet';
+@import 'pages/recherche';
+@import 'pages/ecran';
+@import 'pages/add';
+@import 'pages/admin';
+@import 'pages/calendrier';
+@import 'pages/sceneTournage';
+@import 'pages/add-comedien';
+@import 'pages/statistique';
+@import 'pages/calendar';
+@import 'pages/add_projet';
+@import 'pages/crea_comedien';
+@import 'pages/scene_comedien';
+@import 'pages/crea_personnage';
+@import 'pages/crea_dialogue';
+@import 'pages/crea_lieu';
+@import 'pages/crea_plateau';
+@import 'pages/gestion_raccords';
+@import 'pages/resultat_recherche';
+

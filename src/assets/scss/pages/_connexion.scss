@@ -1,0 +1,609 @@
+@import '../base/variables';
+
+// =============================================
+// STRUCTURE PRINCIPALE - STYLE CARNET DE TOURNAGE
+// =============================================
+.app-wrapper-co-conn {
+  min-height: 100vh;
+  background: $color-background;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  font-family: $font-family-primary;
+}
+
+// =============================================
+// ICÔNES FLOTTANTES - GRANDES ET COLORÉES (inchangées)
+// =============================================
+.film-icons-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  
+  .film-icon {
+    position: absolute;
+    font-size: 42px;
+    opacity: 0.25;
+    animation: icon-float 25s ease-in-out infinite;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    filter: drop-shadow(0 4px 8px rgba(242, 217, 160, 0.4));
+    
+    &.icon-gold { color: $color-primary; }
+    &.icon-burgundy { color: $color-accent; }
+    &.icon-champagne { color: $color-primary-light; }
+    &.icon-wine { color: $color-text-primary; }
+    &.icon-success { color: $color-success; }
+    
+    &.size-lg { font-size: 48px; opacity: 0.3; }
+    &.size-md { font-size: 38px; }
+    &.size-sm { font-size: 32px; opacity: 0.2; }
+  }
+  
+  .icon-1 { top: 12%; left: 8%; animation-delay: 0s; font-size: 46px; }
+  .icon-2 { top: 22%; right: 12%; animation-delay: 3s; font-size: 44px; }
+  .icon-3 { top: 65%; left: 6%; animation-delay: 6s; font-size: 42px; }
+  .icon-4 { top: 40%; right: 10%; animation-delay: 9s; font-size: 48px; }
+  .icon-5 { top: 78%; left: 18%; animation-delay: 12s; font-size: 38px; }
+  .icon-6 { top: 30%; left: 22%; animation-delay: 15s; font-size: 40px; }
+  .icon-7 { top: 58%; right: 22%; animation-delay: 18s; font-size: 44px; }
+  .icon-8 { top: 18%; left: 32%; animation-delay: 21s; font-size: 36px; }
+  .icon-9 { top: 70%; right: 6%; animation-delay: 24s; font-size: 46px; }
+  .icon-10 { top: 45%; left: 42%; animation-delay: 27s; font-size: 39px; }
+  .icon-11 { top: 82%; right: 18%; animation-delay: 30s; font-size: 35px; }
+  .icon-12 { top: 25%; right: 4%; animation-delay: 33s; font-size: 41px; }
+}
+
+@keyframes icon-float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  20% { transform: translate(20px, -25px) rotate(8deg) scale(1.15); }
+  40% { transform: translate(-15px, 20px) rotate(-5deg) scale(0.95); }
+  60% { transform: translate(25px, 15px) rotate(4deg) scale(1.1); }
+  80% { transform: translate(-10px, -15px) rotate(-3deg) scale(0.98); }
+}
+
+// =============================================
+// CONTENEUR ET CARTE - STYLE CARNET DE TOURNAGE (VARIABLE)
+// =============================================
+.connexion-container-conn {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.connexion-form-section-conn {
+  width: 100%;
+  max-width: 410px; // Largeur par défaut pour connexion
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: $z-index-modal;
+  padding: 20px;
+  
+  // Largeur augmentée pour inscription
+  &.inscription-mode {
+    max-width: 610px; // RÉDUIT À 610px (était 800px)
+  }
+}
+
+.connexion-card-conn {
+  background: rgba(255, 255, 255, 0.96);
+  width: 100%;
+  width: 390px; // Largeur par défaut pour connexion
+  padding: 36px 28px;
+  border-radius: 20px;
+  border: 1.5px solid $color-border;
+  box-shadow: 
+    $shadow-primary,
+    0 20px 60px rgba(59, 1, 11, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  
+  background-image: 
+    linear-gradient(rgba(242, 229, 198, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 229, 198, 0.08) 1px, transparent 1px);
+  background-size: 100% 24px, 24px 100%;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 30%, $color-pastel-gold 0%, transparent 50%);
+    opacity: 0.5;
+    z-index: -1;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 80%;
+    background: 
+      radial-gradient(circle at 7px 20px, $color-primary 45%, transparent 46%),
+      radial-gradient(circle at 7px 40px, $color-primary 45%, transparent 46%),
+      radial-gradient(circle at 7px 60px, $color-primary 45%, transparent 46%),
+      radial-gradient(circle at 7px 80px, $color-primary 45%, transparent 46%);
+    opacity: 0.4;
+  }
+  
+  // Largeur augmentée pour inscription
+  &.inscription-mode {
+    width: 590px; // RÉDUIT À 590px (était 800px)
+  }
+}
+
+// =============================================
+// LOGO - STYLE CARNET DE TOURNAGE AMÉLIORÉ (RÉDUIT)
+// =============================================
+.cinema-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  text-align: center;
+  position: relative;
+  
+  .logo-icon {
+    font-size: 42px;
+    color: $color-primary;
+    margin-bottom: 10px;
+    opacity: 0.9;
+    text-shadow: 0 4px 12px rgba(242, 217, 160, 0.4);
+    filter: drop-shadow(0 4px 8px rgba(242, 217, 160, 0.3));
+    animation: logo-pulse 4s ease-in-out infinite;
+  }
+  
+  .logo-text {
+    font-family: $font-family-cinzel;
+    font-size: 36px;
+    font-weight: 500;
+    color: $color-text-primary;
+    margin: 0 0 4px 0;
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+    text-shadow: 0 2px 6px rgba(59, 1, 11, 0.15);
+  }
+  
+  .logo-subtitle {
+    font-size: 14px;
+    color: $color-text-muted;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.6px;
+    font-style: italic;
+  }
+}
+
+@keyframes logo-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+// =============================================
+// FORMULAIRES - STYLE CARNET CRÉATIF (RÉDUIT + CÔTE À CÔTE)
+// =============================================
+.container-inscription {
+  width: 100%;
+}
+
+.form-group-cinema {
+  margin-bottom: 16px;
+  position: relative;
+}
+
+// CONTENEUR POUR CHAMPS CÔTE À CÔTE - CORRECTION
+// CONTENEUR POUR CHAMPS CÔTE À CÔTE - CORRECTION
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  
+  .form-group-cinema {
+    flex: 1;
+    margin-bottom: 0;
+    min-width: 0; // IMPORTANT: Permet aux champs de se rétrécir correctement
+    
+    .input-wrapper {
+      width: 250px;
+    }
+    
+    .cinema-input {
+      width: 100%;
+      box-sizing: border-box; // IMPORTANT: Inclut le padding dans la largeur
+    }
+  }
+}
+
+@include respond-to($breakpoint-md) {
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: $color-text-muted;
+  font-size: 16px;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.cinema-input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border: 1.5px solid $color-border;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 14px;
+  color: $color-text-primary;
+  transition: all 0.3s ease;
+  font-family: $font-family-primary;
+  box-shadow: 0 2px 6px rgba(59, 1, 11, 0.06);
+  box-sizing: border-box; // AJOUT: Inclut le padding dans la largeur
+  
+  &::placeholder {
+    color: lighten($color-text-muted, 15%);
+    font-style: italic;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    background: white;
+    box-shadow: 0 0 0 4px $color-pastel-gold, 0 6px 12px rgba(242, 217, 160, 0.25);
+    
+    + .input-icon {
+      color: $color-primary;
+      transform: scale(1.15);
+    }
+  }
+  
+  &.error {
+    border-color: $color-error;
+    box-shadow: 0 0 0 4px $color-pastel-red;
+  }
+}
+
+.cinema-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2375162D'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+  padding-right: 44px;
+}
+
+.textarea-cinema {
+  border-radius: 12px;
+  resize: vertical;
+  min-height: 80px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  line-height: 1.5;
+  font-family: $font-family-primary;
+  box-sizing: border-box; // AJOUT
+}
+
+// =============================================
+// BOUTONS - STYLE CALL TO ACTION FILM AMÉLIORÉ (RÉDUIT)
+// =============================================
+.premier-btn {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  color: $color-text-primary;
+  border: none;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: $shadow-primary;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  font-family: $font-family-primary;
+  letter-spacing: 0.4px;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s ease;
+  }
+  
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, $color-primary-dark 0%, $color-primary 100%);
+    transform: translateY(-3px);
+    box-shadow: $shadow-accent;
+    
+    &::before {
+      left: 100%;
+    }
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// =============================================
+// OPTIONS ET LIENS - STYLE CARNET (RÉDUIT)
+// =============================================
+.form-options-cinema {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.forgot-link-cinema {
+  color: $color-accent;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-style: italic;
+  
+  &:hover {
+    color: $color-accent-dark;
+    text-decoration: underline;
+  }
+}
+
+// =============================================
+// LIEN D'INSCRIPTION/CONNEXION (RÉDUIT)
+// =============================================
+.signup-link-cinema-center {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: $color-text-secondary;
+  
+  .link-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .switch-link {
+    color: $color-accent;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-style: italic;
+    
+    &:hover {
+      color: $color-accent-dark;
+      text-decoration: underline;
+    }
+  }
+}
+
+// =============================================
+// ERREURS ET HINTS - STYLE NOTES AMÉLIORÉ (RÉDUIT)
+// =============================================
+.error-message-cinema {
+  color: $color-error;
+  font-size: 13px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: $color-pastel-red;
+  border-radius: 12px;
+  border-left: 5px solid $color-error;
+  font-weight: 500;
+  box-shadow: 0 3px 8px rgba(117, 22, 45, 0.15);
+}
+
+.email-status-cinema {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  
+  .fa-check {
+    color: $color-success;
+    font-size: 12px;
+  }
+  
+  .fa-times {
+    color: $color-error;
+    font-size: 12px;
+  }
+}
+
+.email-error-cinema {
+  color: $color-error;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.password-hint-cinema {
+  font-size: 11px;
+  color: $color-error;
+  margin-top: 4px;
+  padding-left: 16px;
+  font-weight: 500;
+  font-style: italic;
+}
+
+// =============================================
+// RESPONSIVE (AJUSTÉ)
+// =============================================
+@include respond-to($breakpoint-md) {
+  .connexion-form-section-conn {
+    padding: 40px 20px;
+    
+    &.inscription-mode {
+      max-width: 610px;
+    }
+  }
+  
+  .connexion-card-conn {
+    padding: 32px 24px;
+    
+    &.inscription-mode {
+      width: 590px;
+    }
+  }
+  
+  // Sur tablette, passer les champs côte à côte en vertical
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .connexion-form-section-conn {
+    &.inscription-mode {
+      max-width: 410px !important;
+    }
+  }
+  
+  .connexion-card-conn {
+    &.inscription-mode {
+      width: 390px !important;
+    }
+  }
+  
+  // Sur tablette moyenne, forcer les champs en colonne
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .connexion-card-conn {
+    padding: 28px 20px;
+    margin: 10px;
+    
+    &::after {
+      display: none;
+    }
+    
+    &.inscription-mode {
+      width: 390px !important;
+    }
+  }
+  
+  .cinema-logo .logo-text {
+    font-size: 32px;
+  }
+  
+  .cinema-logo .logo-icon {
+    font-size: 38px;
+  }
+  
+  .film-icons-background .film-icon {
+    font-size: 28px !important;
+    
+    &.size-lg { font-size: 32px !important; }
+    &.size-md { font-size: 26px !important; }
+    &.size-sm { font-size: 22px !important; }
+  }
+  
+  .cinema-input {
+    padding: 10px 12px 10px 40px;
+    font-size: 13px;
+  }
+  
+  .input-icon {
+    left: 12px;
+    font-size: 14px;
+  }
+  
+  .premier-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  
+  // Sur mobile, toujours en colonne
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .film-icons-background .film-icon:nth-child(n+9) {
+    display: none;
+  }
+}
+
+// =============================================
+// SUPPRESSION DES ANCIENS STYLES
+// =============================================
+.organic-bg,
+.doodles,
+.ravinala,
+.organic-background-overlay,
+.doodle-lines,
+.organic-elements,
+.plant-element {
+  display: none !important;
+}
+
+// Supprimer l'ancienne règle fixe pour inscription-formulaire
+.inscription-formulaire {
+  width: 100%;
+}
+
+

@@ -1,0 +1,1080 @@
+// _recherche.scss – Version avec sidebar 220px et tailles réduites
+@import '../base/variables';
+
+.app-wrapper-global-recherche {
+  display: flex;
+  min-height: 100vh;
+  background: $color-background-alt;
+}
+
+// =============================================
+// SIDEBAR LATÉRALE FIXE À GAUCHE - 220px
+// =============================================
+.search-sidebar-recherche {
+  position: fixed;
+  left: 0;
+  top: 80px; // AJOUT: Décalage pour laisser la place à la navbar
+  width: 250px;
+  height: calc(100vh - 60px); // AJOUT: Ajustement de la hauteur
+  background: $color-background;
+  padding: $spacing-md;
+  box-sizing: border-box;
+  z-index: $z-index-sticky;
+  overflow-y: auto;
+  border-right: 1px solid $color-border;
+  box-shadow: $shadow-md;
+
+  .sidebar-header-recherche {
+    margin-bottom: $spacing-sm;
+
+    .sidebar-title-recherche {
+      @include typography-playfair-h4;
+      color: $color-text-primary;
+      margin: 0 0 $gap-xs 0;
+      font-size: calc(#{$font-size-h4} - 2px);
+    }
+
+    .sidebar-subtitle-recherche {
+      @include typography-p4;
+      color: $color-text-muted;
+      margin: 0;
+    }
+  }
+
+  .filter-section-recherche {
+    margin-bottom: $spacing-sm;
+    background: $color-background-alt;
+    border-radius: $border-radius-xs;
+    padding: $padding-xs;
+    box-shadow: $shadow-hover;
+
+    .section-title-recherche {
+      @include typography-p4; // CORRECTION: typography correcte
+      color: $color-text-primary;
+      margin-bottom: $gap-xs;
+      font-size: calc(#{$font-size-p4} + 1px); // CORRECTION: taille adaptée
+      display: flex;
+      align-items: center;
+      gap: $gap-xs;
+    }
+  }
+
+  // Filtres dans la sidebar
+  .filter-group-recherche {
+    display: flex;
+    flex-direction: column;
+    gap: $gap-xs;
+  }
+
+  .filter-dropdown-recherche {
+    position: relative;
+    width: 100%;
+
+    .dropdown-trigger-recherche {
+      width: 100%;
+      height: 34px;
+      padding: 0 $padding-xs;
+      background: $color-white;
+      border: 1px solid $color-border;
+      border-radius: $border-radius-xs;
+      font-size: $font-size-p4;
+      color: $color-text-primary;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: $transition-fast;
+
+      &:hover {
+        border-color: $color-primary;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 1px;
+      }
+
+      .dropdown-text-recherche {
+        font-size: $font-size-p4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex: 1;
+        text-align: left;
+      }
+
+      .dropdown-icon-recherche {
+        color: $color-text-muted;
+        font-size: $font-size-p4;
+        transition: $transition-fast;
+        flex-shrink: 0;
+        margin-left: $gap-xs;
+      }
+
+      &.open .dropdown-icon-recherche {
+        transform: rotate(180deg);
+      }
+    }
+
+    .dropdown-menu-recherche {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0; // CORRECTION: au lieu de auto pour éviter le débordement
+      width: 100%; // CORRECTION: s'assurer qu'il ne dépasse pas
+      margin-top: $gap-xs;
+      background: $color-white;
+      border: 1px solid $color-border;
+      border-radius: $border-radius-xs;
+      box-shadow: $shadow-md;
+      z-index: $z-index-dropdown;
+      max-height: 160px;
+      overflow-y: auto;
+      box-sizing: border-box; // AJOUT: pour inclure les bordures dans le width
+
+      .dropdown-options-recherche {
+        padding: $padding-xs;
+        display: flex;
+        flex-direction: column;
+        gap: $gap-xs;
+        box-sizing: border-box;
+
+        .dropdown-option-recherche {
+          padding: $gap-xs $padding-xs $gap-xs 32px;
+          font-size: $font-size-p4;
+          color: $color-text-primary;
+          cursor: pointer;
+          transition: $transition-fast;
+          border-radius: $border-radius-xs;
+          display: flex;
+          align-items: center;
+          gap: $gap-xs;
+          position: relative;
+          min-height: 18px;
+          box-sizing: border-box;
+
+          &:hover {
+            background: rgba($color-primary, 0.1);
+          }
+
+          // Style des checkboxes
+          input[type="checkbox"] {
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            width: 14px;
+            height: 14px;
+            margin: 0;
+            cursor: pointer;
+            z-index: 2;
+          }
+
+          // Checkbox custom
+          &::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid $color-border;
+            border-radius: 2px;
+            background: $color-white;
+            transition: all $transition-fast;
+            z-index: 1;
+          }
+
+          // Checked state
+          &:has(input:checked)::before {
+            background: $color-primary;
+            border-color: $color-primary;
+          }
+
+          // Icône de coche
+          &:has(input:checked)::after {
+            content: '✓';
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: $color-white;
+            font-size: 9px;
+            font-weight: bold;
+            z-index: 1;
+          }
+
+          // Style pour les icônes FontAwesome
+          i:not(.dropdown-icon-recherche) {
+            color: $color-primary;
+            font-size: $font-size-p4;
+            width: 14px;
+            text-align: center;
+            flex-shrink: 0;
+          }
+
+          // Style pour le texte
+          span:not(.dropdown-text-recherche) {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: $gap-xs;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+        }
+
+        // Styles pour les inputs date
+        .date-input-recherche {
+          width: 100%;
+          padding: $gap-xs;
+          border: 1px solid $color-border;
+          border-radius: $border-radius-xs;
+          font-size: $font-size-p4;
+          background: $color-white;
+          cursor: pointer;
+          box-sizing: border-box;
+          
+          &:focus {
+            outline: none;
+            border-color: $color-primary;
+            box-shadow: 0 0 0 2px rgba($color-primary, 0.1);
+          }
+        }
+
+        .clear-date-btn-recherche {
+          width: 100%;
+          padding: $gap-xs;
+          background: transparent;
+          border: 1px solid $color-border;
+          border-radius: $border-radius-xs;
+          font-size: $font-size-p4;
+          color: $color-text-secondary;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: $gap-xs;
+          transition: $transition-fast;
+          box-sizing: border-box;
+
+          &:hover {
+            background: rgba($color-error, 0.1);
+            border-color: $color-error;
+            color: $color-error;
+          }
+        }
+      }
+    }
+  }
+
+  // Styles pour les selects et inputs
+  .filter-select-recherche {
+    width: 100%; // CORRECTION: s'assurer qu'il ne dépasse pas
+    height: 34px;
+    padding: 0 $padding-xs;
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-xs;
+    font-size: $font-size-p4;
+    color: $color-text-primary;
+    cursor: pointer;
+    box-sizing: border-box; // AJOUT: pour inclure le padding dans le width
+    
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+    }
+  }
+
+  .date-input-group-recherche {
+    display: flex;
+    flex-direction: column;
+    gap: $gap-xs;
+    
+    label {
+      font-size: $font-size-p5;
+      color: $color-text-secondary;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  .date-input-sidebar-recherche {
+    width: 100%;
+    padding: $gap-xs;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-xs;
+    font-size: $font-size-p4;
+    box-sizing: border-box;
+    
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+    }
+  }
+
+  .reset-dates-btn-recherche {
+    width: 100%;
+    padding: $gap-xs;
+    background: transparent;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-xs;
+    font-size: $font-size-p4;
+    color: $color-text-secondary;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $gap-xs;
+    transition: $transition-fast;
+    margin-top: $gap-xs;
+    box-sizing: border-box;
+    
+    &:hover {
+      background: rgba($color-primary, 0.1);
+      border-color: $color-primary;
+    }
+  }
+
+  // Boutons dans la sidebar
+  .sidebar-actions-recherche {
+    margin-top: $spacing-sm;
+    padding-top: $gap-xs;
+    border-top: 1px solid $color-border;
+    display: flex;
+    flex-direction: column;
+    gap: $gap-sm;
+
+    .search-btn-sidebar-recherche,
+    .reset-btn-sidebar-recherche {
+      height: 36px;
+      border: none;
+      border-radius: $border-radius-xs;
+      font-weight: $font-weight-semibold;
+      font-size: $font-size-p4;
+      cursor: pointer;
+      transition: $transition-fast;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: $gap-xs;
+      box-sizing: border-box;
+
+      &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 1px;
+      }
+    }
+
+    .search-btn-sidebar-recherche {
+      background: $color-primary;
+      color: $color-white;
+
+      &:hover:not(:disabled) {
+        background: darken($color-primary, 10%);
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+    }
+
+    .reset-btn-sidebar-recherche {
+      background: transparent;
+      border: 1px solid $color-border;
+      color: $color-text-secondary;
+
+      &:hover {
+        background: rgba($color-primary, 0.1);
+        border-color: $color-primary;
+      }
+    }
+  }
+}
+
+// =============================================
+// CONTENU PRINCIPAL À DROITE - Ajusté pour sidebar 220px
+// =============================================
+.search-body-recherche {
+  flex: 1;
+  margin-left: 220px;
+  min-height: 100vh;
+  background: none;
+}
+
+// Main content area
+.search-main-content-recherche {
+  padding: $spacing-md;
+  max-width: 1000px;
+  margin: 0 auto;
+
+  .main-header-recherche {
+    text-align: center;
+    margin-bottom: $spacing-md;
+
+    .page-title-recherche {
+      @include typography-playfair-h3;
+      color: $color-text-primary;
+      margin: 0 0 $gap-xs 0;
+      font-size: calc(#{$font-size-h3} - 2px);
+    }
+
+    .page-subtitle-recherche {
+      @include typography-p3;
+      color: $color-text-muted;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+  }
+}
+
+
+// Barre de recherche principale - Taille réduite
+.search-bar-main-recherche {
+  max-width: 550px; // Réduit
+  margin: 0 auto $spacing-md; // Réduit
+
+  .search-input-container-recherche {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .search-input-large-recherche {
+      width: 100%;
+      height: 42px; // Réduit
+      padding: 0 $padding-md 0 ($padding-md + $padding-xs); // Réduit
+      border: 1px solid $color-border;
+      border-radius: $border-radius-pill;
+      background: $color-white;
+      font-size: $font-size-p3; // Plus petit
+      color: $color-text-primary;
+      transition: $transition-fast;
+
+      &:focus {
+        outline: none;
+        border-color: $color-primary;
+        box-shadow: 0 0 0 2px rgba($color-primary, 0.1);
+      }
+    }
+
+    .search-icon-main-recherche {
+      position: absolute;
+      left: $padding-sm; // Réduit
+      color: $color-primary;
+      font-size: $font-size-p3; // Plus petit
+    }
+
+    .clear-search-btn-main-recherche {
+      position: absolute;
+      right: $padding-xs; // Réduit
+      background: none;
+      border: none;
+      color: $color-text-muted;
+      cursor: pointer;
+      padding: 2px; // Réduit
+      border-radius: 50%;
+      transition: $transition-fast;
+
+      &:hover {
+        background: rgba($color-error, 0.1);
+        color: $color-error;
+      }
+    }
+  }
+}
+
+// Indicateur de projet - Taille réduite
+.projet-filter-indicator-recherche {
+  background: rgba($color-primary, 0.1);
+  border: 1px solid $color-primary;
+  border-radius: $border-radius-xs; // Plus petit
+  padding: $padding-xs; // Réduit
+  margin-bottom: $spacing-sm; // Réduit
+  
+  .projet-indicator-content-recherche {
+    display: flex;
+    align-items: center;
+    gap: $gap-sm; // Réduit
+    flex-wrap: wrap;
+    
+    .projet-label-recherche {
+      @include typography-p4; // Plus petit
+      color: $color-text-primary;
+      font-weight: $font-weight-semibold;
+    }
+    
+    .projet-nom-recherche {
+      @include typography-p4; // Plus petit
+      color: $color-primary;
+      font-weight: $font-weight-bold;
+      flex: 1;
+    }
+    
+    .clear-projet-btn-recherche {
+      padding: $gap-xs $padding-xs;
+      background: transparent;
+      border: 1px solid $color-border;
+      border-radius: $border-radius-xs;
+      font-size: $font-size-p5; // Plus petit
+      color: $color-text-secondary;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: $gap-xs;
+      transition: $transition-fast;
+      
+      &:hover {
+        background: rgba($color-error, 0.1);
+        border-color: $color-error;
+        color: $color-error;
+      }
+    }
+  }
+}
+
+// =============================================
+// RÉSULTATS – GRILLE CORRIGÉE - TAILLES RÉDUITES
+// =============================================
+.results-section-recherche {
+  .results-header-recherche {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-sm; // Réduit
+    padding: $padding-xs; // Réduit
+    background: $color-white;
+    border-radius: $border-radius-xs; // Plus petit
+    box-shadow: $shadow;
+
+    h2 {
+      @include typography-playfair-p4; // H5 au lieu de H4
+      color: $color-text-primary;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: $gap-sm; // Réduit
+    }
+
+    .results-info-recherche {
+      display: flex;
+      align-items: center;
+      gap: $gap-sm; // Réduit
+      @include typography-p4; // Plus petit
+
+      .projet-info-recherche {
+        display: flex;
+        align-items: center;
+        gap: $gap-xs; // Réduit
+        color: $color-text-secondary;
+
+        i {
+          color: $color-primary;
+        }
+      }
+
+      .regroupement-info-recherche {
+        display: flex;
+        align-items: center;
+        gap: $gap-xs; // Réduit
+        color: $color-text-secondary;
+
+        i {
+          color: $color-primary;
+        }
+      }
+    }
+
+    .reset-all-btn-recherche {
+      padding: $gap-xs $padding-xs;
+      background: transparent;
+      border: 1px solid $color-border;
+      border-radius: $border-radius-xs;
+      font-size: $font-size-p4; // Plus petit
+      color: $color-text-secondary;
+      cursor: pointer;
+      transition: $transition-fast;
+      display: flex;
+      align-items: center;
+      gap: $gap-xs; // Réduit
+
+      &:hover {
+        background: rgba($color-primary, 0.1);
+        border-color: $color-primary;
+      }
+    }
+  }
+}
+
+// CORRECTION : Structure de grille refaite - Tailles réduites
+.modern-results-recherche {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm; // Réduit
+
+  .result-group-recherche {
+    display: flex;
+    flex-direction: column;
+    gap: $gap-xs; // Réduit
+
+    .group-header-recherche {
+      padding: $padding-xs;
+      border-radius: $border-radius-xs;
+      background: $color-white;
+      box-shadow: $shadow;
+      display: flex;
+      align-items: center;
+      gap: $gap-sm; // Réduit
+      @include typography-playfair-p4;
+      margin-bottom: 0;
+
+      .group-icon-recherche {
+        font-size: calc(#{$font-size-h4} - 1px); // Plus petit
+      }
+
+      .group-title-recherche {
+        color: $color-text-primary;
+        flex: 1;
+        font-size: calc(#{$font-size-h4} - 1px); // Plus petit
+      }
+
+      .group-count-recherche {
+        color: $color-text-muted;
+        font-size: $font-size-p4; // Plus petit
+        font-weight: $font-weight-regular;
+      }
+
+      // Styles spécifiques par type de groupe
+      &.group-header-plateau-recherche {
+        border-left: 2px solid $color-accent; // Réduit
+      }
+      &.group-header-lieu-recherche {
+        border-left: 2px solid $color-info;
+      }
+      &.group-header-personnage-recherche {
+        border-left: 2px solid $color-primary;
+      }
+      &.group-header-statut-recherche {
+        border-left: 2px solid $color-success;
+      }
+    }
+
+    .group-items-recherche {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: $gap-xs; // Réduit
+
+      // Responsive
+      @media (max-width: $breakpoint-xl) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @media (max-width: $breakpoint-lg) {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+
+  // Style pour les résultats sans regroupement - Tailles réduites
+  .result-item-recherche {
+    background: $color-white;
+    border-radius: $border-radius-xs;
+    box-shadow: $shadow-md;
+    padding: $padding-sm; // Réduit
+    transition: $transition;
+    min-height: 220px; // Réduit
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid $color-border;
+
+    &:hover {
+      transform: translateY(-2px); // Réduit
+      box-shadow: $shadow-lg;
+      border-color: $color-primary;
+    }
+
+    .result-link-recherche {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      outline: none;
+
+      &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 1px;
+        border-radius: $border-radius-xs;
+      }
+    }
+
+    .result-content-recherche {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .result-header-recherche {
+      display: flex;
+      flex-direction: column;
+      gap: $gap-xs; // Réduit
+      margin-bottom: $gap-xs; // Réduit
+
+      .result-type-badge-recherche {
+        padding: $gap-xs $padding-xs;
+        border-radius: $border-radius-pill;
+        font-size: $font-size-p5; // Plus petit
+        font-weight: $font-weight-bold;
+        text-transform: uppercase;
+        align-self: flex-start;
+        display: flex;
+        align-items: center;
+        gap: $gap-xs;
+
+        &.scene-badge-recherche { 
+          background: rgba($color-primary, 0.2); 
+          color: $color-primary-dark; 
+        }
+        &.personnage-badge-recherche { 
+          background: rgba($color-accent, 0.2); 
+          color: $color-accent; 
+        }
+        &.lieu-badge-recherche { 
+          background: rgba($color-info, 0.2); 
+          color: $color-info; 
+        }
+        &.plateau-badge-recherche { 
+          background: rgba($color-accent-dark, 0.2); 
+          color: $color-accent-dark; 
+        }
+      }
+
+      .result-title-recherche {
+        @include typography-playfair-p4;
+        color: $color-text-primary;
+        margin: 0;
+        line-height: $line-height-tight;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: calc(#{$font-size-h4} - 1px); // Plus petit
+      }
+
+      .result-status-recherche {
+        padding: $gap-xs $padding-xs;
+        border-radius: $border-radius-pill;
+        font-size: $font-size-p5; // Plus petit
+        font-weight: $font-weight-medium;
+        align-self: flex-start;
+
+        &.status-planifie { background: rgba($color-warning, 0.2); color: darken($color-warning, 20%); }
+        &.status-confirme { background: rgba($color-info, 0.2); color: darken($color-info, 20%); }
+        &.status-en_cours { background: rgba($color-primary, 0.2); color: $color-primary-dark; }
+        &.status-termine { background: rgba($color-success, 0.2); color: darken($color-success, 20%); }
+        &.status-reporte { background: rgba($color-error, 0.2); color: $color-error; }
+      }
+    }
+
+    .result-details-recherche {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: $gap-xs;
+      margin-bottom: $gap-xs;
+      overflow-y: auto;
+      max-height: 110px; // Réduit
+
+      .detail-row-recherche {
+        display: flex;
+        align-items: flex-start;
+        gap: $gap-xs;
+        @include typography-p4; // Plus petit
+        color: $color-text-secondary;
+
+        .detail-label-recherche {
+          display: flex;
+          align-items: center;
+          gap: $gap-xs;
+          color: $color-text-primary;
+          font-weight: $font-weight-medium;
+          min-width: 60px; // Réduit
+          flex-shrink: 0;
+
+          i {
+            color: $color-primary;
+            font-size: $font-size-p5; // Plus petit
+          }
+        }
+
+        span:not(.detail-label-recherche) {
+          word-break: break-word;
+          flex: 1;
+        }
+
+        .comedien-recherche {
+          color: $color-text-muted;
+          font-style: italic;
+        }
+      }
+    }
+
+    .dialogues-section-recherche {
+      margin: $gap-xs 0;
+      padding: $padding-xs;
+      background: rgba($color-primary, 0.05);
+      border-radius: $border-radius-xs;
+      border-left: 2px solid $color-primary;
+      max-height: 90px; // Réduit
+      overflow-y: auto;
+
+      .dialogues-title-recherche {
+        @include typography-p4; // Plus petit
+        color: $color-text-primary;
+        font-weight: $font-weight-semibold;
+        margin-bottom: $gap-xs;
+        display: flex;
+        align-items: center;
+        gap: $gap-xs;
+
+        i {
+          color: $color-primary;
+        }
+      }
+
+      .dialogues-list-recherche {
+        display: flex;
+        flex-direction: column;
+        gap: $gap-xs;
+
+        .dialogue-item-recherche {
+          @include typography-p4; // Plus petit
+          color: $color-text-secondary;
+          font-style: italic;
+          padding-left: $padding-xs;
+          border-left: 1px solid rgba($color-primary, 0.3);
+          word-break: break-word;
+        }
+      }
+    }
+
+    .hierarchy-recherche {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $gap-xs;
+      margin: $gap-xs 0;
+      padding: $gap-xs 0;
+      border-top: 1px solid $color-border;
+
+      .hierarchy-item-recherche {
+        font-size: $font-size-p5; // Plus petit
+        color: $color-text-muted;
+        display: flex;
+        align-items: center;
+        gap: $gap-xs;
+
+        i {
+          color: $color-primary;
+          font-size: $font-size-p5; // Plus petit
+        }
+
+        &.sans-projet-recherche {
+          color: $color-error;
+        }
+      }
+    }
+
+    .view-details-recherche {
+      margin-top: auto;
+      padding-top: $gap-xs;
+      border-top: 1px solid $color-border;
+      
+      .view-details-text-recherche {
+        @include typography-p4; // Plus petit
+        color: $color-primary;
+        font-weight: $font-weight-semibold;
+        display: flex;
+        align-items: center;
+        gap: $gap-xs; // Réduit
+        transition: $transition;
+
+        &:hover {
+          color: $color-primary-dark;
+        }
+      }
+    }
+
+    // Styles spécifiques pour chaque type de résultat
+    &.type-scene {
+      .scene-result-recherche {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    &.type-personnage {
+      .personnage-result-recherche {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    &.type-lieu {
+      .lieu-result-recherche {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    &.type-plateau {
+      .plateau-result-recherche {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+  }
+}
+
+// =============================================
+// ÉTATS SPÉCIAUX - TAILLES RÉDUITES
+// =============================================
+.empty-state-recherche, .loading-state-recherche {
+  text-align: center;
+  padding: $spacing-md; // Réduit
+  background: $color-white;
+  border-radius: $border-radius-xs;
+  box-shadow: $shadow;
+  margin: $spacing-md 0; // Réduit
+
+  .empty-icon-recherche, .spinner-recherche {
+    font-size: 32px; // Réduit
+    color: $color-primary;
+    margin-bottom: $gap-xs; // Réduit
+  }
+
+  h3 {
+    @include typography-playfair-p4; // H5 au lieu de H4
+    color: $color-text-primary;
+    margin-bottom: $gap-xs;
+  }
+
+  p {
+    @include typography-p3; // P3 au lieu de P2
+    color: $color-text-muted;
+    max-width: 300px; // Réduit
+    margin: 0 auto;
+  }
+}
+
+.loading-state-recherche {
+  .spinner-recherche i {
+    animation: spin 1s linear infinite;
+  }
+}
+
+// Squelettes de chargement
+.skeleton-loading-recherche {
+  .result-item-recherche {
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: loading 1.5s infinite;
+    }
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loading {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+// =============================================
+// RESPONSIVE
+// =============================================
+@media (max-width: $breakpoint-xl) {
+  .modern-results-recherche .result-group-recherche .group-items-recherche {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: $breakpoint-lg) {
+  .search-sidebar-recherche {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+  
+  .search-body-recherche {
+    margin-left: 0;
+  }
+  
+  .modern-results-recherche .result-group-recherche .group-items-recherche {
+    grid-template-columns: 1fr;
+  }
+  
+  .results-header-recherche {
+    flex-direction: column;
+    gap: $gap-xs;
+    text-align: center;
+    
+    .results-info-recherche {
+      flex-direction: column;
+      gap: $gap-xs;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .search-main-content-recherche {
+    padding: $spacing-sm; // Réduit
+  }
+  
+  .main-header-recherche .page-title-recherche {
+    font-size: calc(#{$font-size-h3} - 4px); // Plus petit sur mobile
+  }
+  
+  .modern-results-recherche .result-item-recherche {
+    padding: $padding-xs; // Réduit
+  }
+}
+
+// Amélioration de l'accessibilité
+@media (prefers-reduced-motion: reduce) {
+  .result-item-recherche,
+  .dropdown-trigger-recherche,
+  .search-btn-sidebar-recherche,
+  .reset-btn-sidebar-recherche {
+    transition: none;
+    
+    &:hover {
+      transform: none;
+    }
+  }
+  
+  .spinner-recherche i {
+    animation: none;
+  }
+}
